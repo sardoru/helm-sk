@@ -1,0 +1,25 @@
+{
+  "name": "helm-sk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HelmSK — Multi-protocol marine instrument dashboard (Signal K, NMEA 2000, NMEA 0183, Navico GoFree, Victron Venus/VRM) for iOS/iPadOS, macOS, Windows, and Web",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n bridge,web -c cyan,green \"npm --workspace=@helmsk/bridge run dev\" \"npm --workspace=@helmsk/web run dev\"",
+    "dev:web": "npm --workspace=@helmsk/web run dev",
+    "dev:bridge": "npm --workspace=@helmsk/bridge run dev",
+    "dev:desktop": "npm --workspace=@helmsk/desktop run dev",
+    "build": "npm --workspace=@helmsk/core run build && npm --workspace=@helmsk/web run build && npm --workspace=@helmsk/bridge run build && npm --workspace=@helmsk/desktop run build",
+    "test": "npm --workspace=@helmsk/core run test",
+    "typecheck": "npm --workspace=@helmsk/core run typecheck && npm --workspace=@helmsk/bridge run typecheck && npm --workspace=@helmsk/web run typecheck && npm --workspace=@helmsk/desktop run typecheck",
+    "start": "npm --workspace=@helmsk/bridge run start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.3"
+  }
+}

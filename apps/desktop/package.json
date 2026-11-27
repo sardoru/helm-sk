@@ -1,0 +1,19 @@
+{
+  "name": "@helmsk/desktop",
+  "version": "1.0.0",
+  "description": "HelmSK Desktop (macOS & Windows) — Native Electron shell with embedded TCP/UDP/Multicast marine protocol engine",
+  "main": "./dist/main.js",
+  "scripts": {
+    "dev": "electron .",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@helmsk/bridge": "1.0.0",
+    "@helmsk/core": "1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "electron": "^33.3.1"
+  }
+}

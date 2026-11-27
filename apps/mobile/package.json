@@ -1,0 +1,17 @@
+{
+  "name": "@helmsk/mobile",
+  "version": "1.0.0",
+  "description": "HelmSK Mobile (iOS / iPadOS) — Capacitor wrapper with native Swift NWConnection TCP/UDP/Multicast plugin",
+  "type": "module",
+  "scripts": {
+    "sync": "cap sync ios",
+    "open:ios": "cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/ios": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}

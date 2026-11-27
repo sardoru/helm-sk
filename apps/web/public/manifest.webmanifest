@@ -1,0 +1,9 @@
+{
+  "name": "HelmSK Marine Instruments",
+  "short_name": "HelmSK",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07111e",
+  "theme_color": "#07111e",
+  "start_url": "/"
+}
