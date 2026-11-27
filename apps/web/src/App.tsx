@@ -39,19 +39,28 @@ function loadPages(): DashboardPage[] {
   return DEFAULT_PAGES;
 }
 
+function initialTab(): string {
+  const q = new URLSearchParams(window.location.search).get('tab');
+  return q || 'engines';
+}
+
+function initialTheme(): ThemeMode {
+  const q = new URLSearchParams(window.location.search).get('theme');
+  if (q === 'bridge' || q === 'day' || q === 'night') return q;
+  return (localStorage.getItem(STORAGE_THEME_KEY) as ThemeMode) || 'bridge';
+}
+
 export const App: React.FC = () => {
   const client = useMemo(() => new HelmClient(), []);
   const [state, setState] = useState<HelmClientState>(() => client.getState());
   const [pages, setPages] = useState<DashboardPage[]>(loadPages);
-  const [activeTab, setActiveTab] = useState<string>('engines');
+  const [activeTab, setActiveTab] = useState<string>(initialTab);
   const [editMode, setEditMode] = useState(false);
   const [addingWidget, setAddingWidget] = useState(false);
   const [units, setUnits] = useState<UnitPreference>(
     () => (localStorage.getItem(STORAGE_UNITS_KEY) as UnitPreference) || 'imperial-us'
   );
-  const [theme, setTheme] = useState<ThemeMode>(
-    () => (localStorage.getItem(STORAGE_THEME_KEY) as ThemeMode) || 'bridge'
-  );
+  const [theme, setTheme] = useState<ThemeMode>(initialTheme);
 
   useEffect(() => {
     const unsub = client.subscribe(setState);

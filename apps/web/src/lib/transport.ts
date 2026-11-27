@@ -215,6 +215,10 @@ export class HelmClient {
   }
 
   private connectBridge(): void {
+    if (window.location.protocol === 'file:') {
+      this.startLocalFallback();
+      return;
+    }
     const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
     const wsUrl = `${proto}//${window.location.host}/ws/helmsk`;
 

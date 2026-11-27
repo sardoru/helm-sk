@@ -378,38 +378,41 @@ export const CompassWidget: React.FC<WidgetProps> = ({ widget, records, units })
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
       <svg viewBox="0 0 200 185" style={{ width: '100%', maxWidth: 210 }}>
         <circle cx="100" cy="95" r="72" fill="none" stroke="var(--dial-track)" strokeWidth="8" />
-        {/* Lubber line */}
-        <polygon points="100,15 95,25 105,25" fill="var(--accent)" />
-        {/* Rotating compass rose */}
-        <g transform={`rotate(${(-hdgDeg).toFixed(1)} 100 95)`} style={{ transition: 'transform 0.25s linear' }}>
-          {[
-            { d: 0, l: 'N', c: 'var(--danger)' },
-            { d: 90, l: 'E', c: 'var(--text)' },
-            { d: 180, l: 'S', c: 'var(--text)' },
-            { d: 270, l: 'W', c: 'var(--text)' },
-          ].map((pt) => {
-            const pos = polarToCartesian(100, 95, 55, pt.d);
-            return (
-              <text
-                key={pt.l}
-                x={pos.x}
-                y={pos.y + 4}
-                textAnchor="middle"
-                fontSize="13"
-                fontWeight="700"
-                fill={pt.c}
-              >
-                {pt.l}
-              </text>
-            );
-          })}
-          {Array.from({ length: 12 }).map((_, idx) => {
-            const deg = idx * 30;
-            const p1 = polarToCartesian(100, 95, 67, deg);
-            const p2 = polarToCartesian(100, 95, 76, deg);
-            return <line key={deg} x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} stroke="var(--text-muted)" strokeWidth="2" />;
-          })}
-        </g>
+        {/* North-up compass ticks & cardinals */}
+        {Array.from({ length: 12 }).map((_, idx) => {
+          const deg = idx * 30;
+          const p1 = polarToCartesian(100, 95, 67, deg);
+          const p2 = polarToCartesian(100, 95, 76, deg);
+          return <line key={deg} x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} stroke="var(--text-muted)" strokeWidth="2" />;
+        })}
+        {[
+          { d: 0, l: 'N', c: 'var(--danger)' },
+          { d: 90, l: 'E', c: 'var(--text)' },
+          { d: 180, l: 'S', c: 'var(--text)' },
+          { d: 270, l: 'W', c: 'var(--text)' },
+        ].map((pt) => {
+          const pos = polarToCartesian(100, 95, 55, pt.d);
+          return (
+            <text
+              key={pt.l}
+              x={pos.x}
+              y={pos.y + 4}
+              textAnchor="middle"
+              fontSize="13"
+              fontWeight="700"
+              fill={pt.c}
+            >
+              {pt.l}
+            </text>
+          );
+        })}
+        {/* Rotating heading bug on bezel */}
+        {hdgRad !== undefined && (
+          <g transform={`rotate(${hdgDeg.toFixed(1)} 100 95)`}>
+            <polygon points="100,15 93,28 107,28" fill="var(--accent)" />
+            <line x1="100" y1="28" x2="100" y2="42" stroke="var(--accent)" strokeWidth="2.5" strokeLinecap="round" />
+          </g>
+        )}
         <text x="100" y="96" textAnchor="middle" fontSize="26" fontWeight="700" fill="var(--text)" className="mono">
           {hdgRad !== undefined ? `${Math.round(hdgDeg).toString().padStart(3, '0')}°` : '—'}
         </text>

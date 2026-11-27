@@ -4,6 +4,34 @@
 
 ---
 
+## Premade iPad Instrument Cluster Templates
+
+HelmSK ships with ready-to-use marine dashboard templates optimized for landscape iPad helms (and responsive across iPhone, macOS, and Windows), with one-tap switching between **Bridge Dark**, **Daylight High-Contrast**, and **Night Vision Red** themes:
+
+### 1. Twin-Engine Helm — Bridge Dark Theme
+Port & Starboard analog tachometers with engine hours and redline arcs, centered Twin-Engine RPM Synchronizer bar, coolant temperature & oil pressure dials, fuel tank bars with live GPH burn rate, and alternator voltage sparklines.
+
+![HelmSK Twin-Engine Helm on iPad — Bridge Dark Theme](docs/screenshots/ipad-twin-engines-bridge.png)
+
+### 2. Navigation & Depth — Daylight High-Contrast Theme
+High-visibility daylight mode for bright helm glare: depth sounder with bottom-trend sparkline, north-up compass rose with live heading pointer and COG, SOG/STW speed tiles, centered rudder angle indicator, apparent wind, WGS-84 position, and water temperature.
+
+![HelmSK Navigation and Depth on iPad — Daylight High-Contrast Theme](docs/screenshots/ipad-navigation-daylight.png)
+
+### 3. Victron Energy & Tanks — Night Vision Red Theme
+Scotopic-safe pure black & crimson night mode displaying Victron Venus OS / VRM house battery SOC, Solar MPPT PV yield, shore power input, MultiPlus inverter AC loads, three battery banks, and fuel / fresh water / holding tank levels.
+
+![HelmSK Victron Energy and Tanks on iPad — Night Vision Red Theme](docs/screenshots/ipad-victron-night-red.png)
+
+### 4. Multi-Protocol Connection Manager & Twin-Engine Simulator
+Configure all 6 marine protocols simultaneously (Actisense W2K-2, Yacht Devices YDWG-02, Signal K, NMEA 0183 TCP/UDP, Navico GoFree, Victron Venus MQTT & VRM Cloud) and test layouts or alarm thresholds offline with the built-in twin-engine simulator and fault injector.
+
+![HelmSK Multi-Protocol Sources and Simulator on iPad](docs/screenshots/ipad-sources-simulator.png)
+
+> **Tip — iPad Kiosk Bookmarks:** You can link straight to any template and theme via URL query parameters, e.g. `?tab=engines&theme=bridge`, `?tab=navigation&theme=day`, or `?tab=electrical&theme=night`.
+
+---
+
 ## Highlights & Key Features
 
 - **All 6 Marine Protocols Unified to Signal K:**
